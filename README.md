@@ -4,7 +4,7 @@ A movie recommender trained with **alternating least squares (ALS)**, implemente
 
 ## Results
 
-Test RMSE on a random 20% hold-out of the 32 million ratings (lower is better):
+Test RMSE on a random 20% hold-out of the 32 million ratings:
 
 | Model | Train RMSE | Test RMSE |
 |---|---|---|
