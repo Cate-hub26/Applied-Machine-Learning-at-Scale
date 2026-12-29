@@ -54,20 +54,22 @@ The movie updates have the same form. Users (and movies) are independent of each
 
 ## Choosing hyperparameters
 
-I ran a grid search on the first 1 million ratings, with γ = 0.02.
+I ran a grid search on the first 1 million ratings, with γ = 0.02 and 15 iterations. I then checked larger values of τ, and a wider range of K, with the best λ.
 
 | Hyperparameter | Values tried | Best |
 |---|---|---|
-| Latent factors K | 10, 20 | **20** |
+| Latent factors K | 0, 2, 4, 8, 10, 16, 20, 32 | **20** |
 | λ | 0.5, 1.8 | **0.5** |
-| τ | 0.05, 1, 10 | **10** |
+| τ | 0.05, 1, 10, 20, 40 | **10** |
 
 The best setting reached a **train RMSE of 0.7108** and a **test RMSE of 0.8247**.
 
 - With weak regularisation, K = 20 overfits more than K = 10.
 - Test error was much higher for users with few training ratings.
 - The test set was also used to choose the hyperparameters (there is no separate validation set), so the reported test RMSE may be optimistic.
-- The best τ was the largest value tried, so larger values may do better.
+- Larger values of τ did worse: test RMSE was 0.8473 at τ = 20 and 0.8726 at τ = 40.
+- Gains from more latent factors levelled off at about K = 16 (test RMSE 0.8253, against 0.8252 at K = 32).
+- The final models use 10 iterations: the last one improved test RMSE by only 0.0008.
 
 ## Recommendations
 
@@ -101,7 +103,7 @@ Genres did not improve accuracy in this experiment.
 ## Running the notebook
 
 1. Download MovieLens 32M and unzip it.
-2. Install the dependencies: `pip install numpy numba matplotlib jupyter`
-3. Open `MLAS_practicals_1_to_5.ipynb`.
+2. Install the dependencies: `pip install numpy numba scipy matplotlib jupyter`
+3. Open `MLAS_practicals_1_to_5_Optimised.ipynb`.
 4. The notebook was written in Google Colab. To run it locally, remove the Google Drive mounting cell and set `PATH` to your `ratings.csv`. Keep `movies.csv` in the same folder.
 5. Run the cells in order.
